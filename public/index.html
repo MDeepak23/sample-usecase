@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Simple Filter</title>
+   <style>
+    .box {
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      padding: 10px;
+      margin: 10px;
+      width: 200px;
+      text-align: center;
+      display: inline-block;
+    }
+    .box img {
+      width: 100%;
+      height: auto;
+      border-radius: 4px;
+    }
+    .product-name {
+      font-weight: bold;
+      margin-top: 8px;
+    }
+    .product-price {
+      color: green;
+      margin-top: 4px;
+    }
+  </style>
+
+</head>
+<body>
+
+  <input id="product" type="text" placeholder="Enter name or 'all' ">
+  <input id="price" type="number" placeholder="Enter price">
+  <button onclick="filter()">Filter</button>
+
+  <div id="result"></div>
+
+  <script>
+    async function filter() {
+     
+      const name = document.getElementById('product').value || "all";
+      const price = document.getElementById('price').value;
+      const url = `http://localhost:8080/about/${name}?q=${price}`;
+      const res = await fetch(url);
+      const data = await res.json();
+      const dive = document.getElementById('result')
+      dive.innerHTML="";
+      data.forEach(p => {
+        const box = document.createElement('div');
+        box.className="box";
+        box.innerHTML=`<img src="${p.image} " alt="${p.name}">
+            <div class="product-name">${p.name}</div>
+            <div class="product-price">₹${p.price}</div>`;
+            dive.appendChild(box);
+      });
+      if(data.length===0){
+        dive.innerHTML=`<h3>not found</h3>`;
+      }
+
+  
+
+    }
+  </script>
+</body>
+</html>
